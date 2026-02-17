@@ -1,0 +1,222 @@
+/* ===== GLOBAL RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* ===== BACKGROUND ===== */
+body {
+  min-height: 100vh;
+  background: radial-gradient(
+      circle at top left,
+      #1e3a8a 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      #020617 0%,
+      #020617 60%
+    );
+  color: #e5e7eb;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  background: linear-gradient(
+    to right,
+    rgba(2, 6, 23, 0.95),
+    rgba(15, 23, 42, 0.95)
+  );
+  backdrop-filter: blur(10px);
+  padding: 14px 32px;
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+nav a {
+  color: #93c5fd;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: #ffffff;
+}
+
+/* ===== PAGE WRAPPER ===== */
+.page {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+}
+
+/* ===== GLASS CARD ===== */
+.card {
+  width: 100%;
+  max-width: 900px;
+  padding: 28px;
+  border-radius: 16px;
+  background: linear-gradient(
+    to bottom right,
+    rgba(15, 23, 42, 0.85),
+    rgba(2, 6, 23, 0.9)
+  );
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ===== HEADINGS ===== */
+h1 {
+  font-size: 2.6rem;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+}
+
+/* ===== TEXT ===== */
+p {
+  color: #cbd5f5;
+  line-height: 1.6;
+}
+
+/* ===== INPUTS ===== */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  margin-bottom: 18px;
+  background: rgba(2, 6, 23, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  color: #f9fafb;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9ca3af;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25);
+}
+
+/* ===== BUTTON ===== */
+button {
+  background: linear-gradient(
+    to right,
+    #2563eb,
+    #3b82f6
+  );
+  border: none;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.4);
+}
+
+/* ===== TABLE (ADMIN) ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th {
+  background: rgba(2, 6, 23, 0.9);
+  color: #93c5fd;
+  font-weight: 600;
+  padding: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ===== STATUS COLORS ===== */
+.status-open {
+  color: #f87171;
+  font-weight: 600;
+}
+
+.status-progress {
+  color: #facc15;
+  font-weight: 600;
+}
+
+.status-resolved {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.status-rejected {
+  color: #fb7185;
+  font-weight: 600;
+}
+
+/* ===== FOOTER SPACING ===== */
+.spacer {
+  height: 40px;
+}
+
+/* ===== PREMIUM NAVBAR ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px 32px;
+
+  background: linear-gradient(
+    to right,
+    rgba(2, 6, 23, 0.95),
+    rgba(15, 23, 42, 0.95)
+  );
+
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.navbar-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #f9fafb;
+}
+
+.navbar-right {
+  display: flex;
+  gap: 18px;
+}
+
