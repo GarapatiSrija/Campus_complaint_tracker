@@ -1,122 +1,123 @@
-# 🎓 QR Based Campus Complaint Tracking System
+# 🎓 Campus Complaint Tracking System
 
-A full-stack web application that allows students to quickly report campus issues by scanning QR codes and track complaint progress in real time.
+A full-stack web application that helps students report campus issues quickly and track their complaint status without needing any QR scanning workflow.
 
-Built as a real-world SaaS style project using React + Supabase.
+Built using React + Supabase for a modern campus support experience.
 
 ---
 
-## 🚀 Live Problem Solved
+## 🚀 Problem Solved
 
-In many colleges, complaints are:
-• Written in registers  
-• Lost or ignored  
-• Hard to track  
+Many campus issues go unnoticed because they are:
+- recorded manually
+- difficult to track
+- hard for students to follow up on
 
-This system digitizes the entire complaint workflow.
-
-Students can:
-✔ Scan QR → submit complaint instantly  
-✔ Track complaint using Complaint ID  
-✔ Get real-time status updates  
+This platform digitizes the complaint workflow so students can:
+- submit complaints easily
+- select the campus location
+- track status using their complaint ID and roll number
+- stay updated as the admin resolves the issue
 
 Admins can:
-✔ View all complaints  
-✔ Update status  
-✔ Monitor analytics  
+- review all complaints
+- change complaint status
+- monitor open, in-progress, and resolved issues
 
 ---
 
 ## ⭐ Key Features
 
-### 📱 QR Based Complaint Submission
-QR codes are placed in:
-• Blocks  
-• Labs  
-• Cafeteria  
-• Auditorium  
-• IT Park  
+### 📝 Manual Complaint Submission
+Students can submit complaints by filling out:
+- location
+- room number (if required)
+- roll number
+- complaint description
+- category
+- priority
 
-Scanning QR auto-fills location → no typing needed.
+This avoids the QR step and keeps the process simple and accessible.
 
 ---
 
-### 🧠 AI Based Category Detection
-Complaints are auto-classified into:
-• Electrical  
-• Plumbing  
-• Cleanliness  
-• Infrastructure  
-• Others  
+### 🧠 AI-Inspired Category Detection
+The app automatically suggests a category based on complaint text, including:
+- Electrical
+- Plumbing
+- Cleanliness
+- Infrastructure
+- Others
 
 ---
 
 ### 🔐 Admin Dashboard
-Admin can:
-• View all complaints  
-• Change complaint status  
-• Monitor statistics  
+Admins can:
+- view all submitted complaints
+- update complaint status
+- track progress by category and priority
+- monitor overall dashboard statistics
 
 Dashboard includes:
-• Total complaints  
-• Open complaints  
-• In Progress complaints  
-• Resolved complaints  
+- total complaints
+- open complaints
+- in-progress complaints
+- resolved complaints
 
 ---
 
-### 📊 Real-Time Complaint Tracking
-Students can track complaint using:
-• Roll number  
-• Complaint ID  
+### 📊 Complaint Tracking
+Students can track a complaint by entering:
+- roll number
+- complaint ID
 
-Shows:
-• Status  
-• Priority  
-• Category  
-• Last Updated Time  
+The system shows:
+- location
+- category
+- priority
+- current status
+- last updated time
 
 ---
 
-### 🔒 Security
-Supabase Row Level Security (RLS):
-• Students can insert complaints  
-• Admin can read & update complaints  
+### 🔒 Data Handling
+This project uses Supabase for backend storage and data management.
 
 ---
 
 ## 🛠️ Tech Stack
 
 Frontend:
-- React (Vite)
+- React
 - TypeScript
-- Tailwind CSS
+- Vite
 - React Router
 
 Backend:
-- Supabase (PostgreSQL)
-- Row Level Security
-
-Deployment:
-- Vercel (Frontend)
-- Supabase Cloud (Backend)
+- Supabase
+- PostgreSQL database
 
 ---
 
-## 📷 Screenshots
+## 📷 Project Flow
 
-Add screenshots here after deployment.
+1. Student visits the app
+2. Submits complaint form
+3. Complaint is stored in Supabase
+4. Admin reviews and updates status
+5. Student tracks status with complaint ID
 
 ---
 
 ## 💡 Future Improvements
-• Email notifications  
-• Image upload for complaints  
-• Admin analytics charts  
-• Mobile app version  
+- email notifications
+- image uploads for complaints
+- admin analytics charts
+- mobile-friendly refinements
+- notifications for status changes
 
 ---
 
 ## 👨‍💻 Author
 
-Built by **Garapati Srija** as a full-stack portfolio project.
+Built as a campus support and portfolio project.
