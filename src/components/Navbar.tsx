@@ -24,16 +24,13 @@ function Navbar() {
   const { pathname } = useLocation();
 
   const linkClass = (path: string) =>
-    `px-3 py-1 rounded-md transition ${
-      pathname === path
-        ? "text-white bg-blue-600"
-        : "text-blue-300 hover:text-white"
-    }`;
+    `navbar-link ${pathname === path ? "active" : ""}`.trim();
 
   return (
     <nav className="navbar">
       <div className="navbar-left">
-        <span className="navbar-title">Campus Complaint Tracker</span>
+        <span className="navbar-brand">Campus</span>
+        <span className="navbar-title">Complaint Tracker</span>
       </div>
 
       <div className="navbar-right">

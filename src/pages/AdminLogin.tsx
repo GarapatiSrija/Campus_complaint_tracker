@@ -9,45 +9,46 @@ function AdminLogin() {
   const navigate = useNavigate();
 
   function handleLogin() {
-    // ✅ HARD-CODED ADMIN CREDENTIALS
     if (username === "admin" && password === "admin@123") {
       localStorage.setItem("admin_logged_in", "true");
       navigate("/admin");
     } else {
-      setError("Invalid credentials");
+      setError("Invalid credentials. Please try again.");
     }
   }
-  
+
   return (
     <div className="page">
-      <div className="card">
-        <h2 className="text-xl font-bold mb-4 text-center">Admin Login</h2>
+      <div className="card form-card compact-width">
+        <div className="section-heading centered">
+          <p className="eyebrow">Admin access</p>
+          <h2>Campus Admin Login</h2>
+        </div>
 
-        {error && (
-          <p className="text-red-400 mb-3 text-center">{error}</p>
-        )}
+        {error && <p className="error-message">{error}</p>}
 
-        <input
-          type="text"
-          placeholder="Admin Username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          className="w-full p-2 mb-3 rounded bg-gray-700 border border-gray-600"
-        />
+        <div className="field-group">
+          <label>Username</label>
+          <input
+            type="text"
+            placeholder="Admin Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
+        </div>
 
-        <input
-          type="password"
-          placeholder="Admin Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="w-full p-2 mb-4 rounded bg-gray-700 border border-gray-600"
-        />
+        <div className="field-group">
+          <label>Password</label>
+          <input
+            type="password"
+            placeholder="Admin Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
 
-        <button
-          onClick={handleLogin}
-          className="w-full bg-blue-600 hover:bg-blue-700 py-2 rounded font-semibold"
-        >
-          Login
+        <button className="primary-btn form-submit" onClick={handleLogin}>
+          Login to Dashboard
         </button>
       </div>
     </div>

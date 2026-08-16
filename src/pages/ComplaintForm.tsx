@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../supabase/client";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 function ComplaintForm() {
   const [location, setLocation] = useState("");
@@ -14,17 +14,14 @@ function ComplaintForm() {
   const [searchParams] = useSearchParams();
   const qrLocation = searchParams.get("location");
 
-  // 🔥 Reset success screen whenever page opens again
   useEffect(() => {
     setSuccessId(null);
   }, []);
 
-  // 🔥 Auto-fill location from QR
   useEffect(() => {
     if (qrLocation) setLocation(qrLocation);
   }, [qrLocation]);
 
-  // 🤖 Simple AI Category classifier
   function classifyCategory(text: string) {
     const t = text.toLowerCase();
 
@@ -43,14 +40,12 @@ function ComplaintForm() {
     return "Others";
   }
 
-  // 🤖 Auto-update category while typing complaint
   useEffect(() => {
     if (complaint.trim() !== "") {
       setCategory(classifyCategory(complaint));
     }
   }, [complaint]);
 
-  // 🚀 Submit complaint
   async function handleSubmit() {
     if (!location || !rollNumber || !complaint) {
       alert("Please fill all required fields");
@@ -81,108 +76,117 @@ function ComplaintForm() {
       return;
     }
 
-    // show success screen
     setSuccessId(data.id);
   }
 
-  // ✅ SUCCESS SCREEN
   if (successId) {
     return (
       <div className="page">
-        <div className="card text-center">
-          <h2 className="text-2xl mb-2">Complaint Submitted ✅</h2>
-          <p>Your Complaint ID:</p>
-          <h3 className="mt-2">{successId}</h3>
-          <p className="mt-3">Save this ID to track status.</p>
+        <div className="card success-panel">
+          <div className="success-badge">✅</div>
+          <h2>Complaint Submitted</h2>
+          <p className="success-label">Your complaint ID</p>
+          <div className="success-id">{successId}</div>
+          <p className="muted-text">Please save this ID to track your complaint status later.</p>
+          <div className="hero-actions compact-actions">
+            <Link to="/track" className="primary-btn">
+              Track Complaint
+            </Link>
+            <Link to="/" className="secondary-btn">
+              Back Home
+            </Link>
+          </div>
         </div>
       </div>
     );
   }
 
-  // 📝 FORM UI
   return (
     <div className="page">
-      <div className="card">
+      <div className="card form-card">
+        <div className="section-heading">
+          <p className="eyebrow">Campus support</p>
+          <h2>Submit a Complaint</h2>
+        </div>
 
-        <h2>Submit a Complaint</h2>
+        <div className="form-grid">
+          <div className="field-group">
+            <label>Location</label>
+            <select
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              disabled={!!qrLocation}
+            >
+              <option value="">Select Location</option>
+              <option>Block 1</option>
+              <option>Block 2</option>
+              <option>Block 3</option>
+              <option>Block 5</option>
+              <option>Cafeteria</option>
+              <option>Auditorium</option>
+              <option>IT Park</option>
+              <option>TIIC Centre</option>
+            </select>
+          </div>
 
-        {/* Location */}
-        <label>Location</label>
-        <select
-          value={location}
-          onChange={(e) => setLocation(e.target.value)}
-          disabled={!!qrLocation}
-        >
-          <option value="">Select Location</option>
-          <option>Block 1</option>
-          <option>Block 2</option>
-          <option>Block 3</option>
-          <option>Block 5</option>
-          <option>Cafeteria</option>
-          <option>Auditorium</option>
-          <option>IT Park</option>
-          <option>TIIC Centre</option>
-        </select>
+          {location.startsWith("Block") && (
+            <div className="field-group">
+              <label>Room Number</label>
+              <input
+                value={roomNumber}
+                onChange={(e) => setRoomNumber(e.target.value)}
+                placeholder="Ex: 2201"
+              />
+            </div>
+          )}
 
-        {/* Room Number (only for blocks) */}
-        {location.startsWith("Block") && (
-          <>
-            <label>Room Number</label>
+          <div className="field-group">
+            <label>Roll Number</label>
             <input
-              value={roomNumber}
-              onChange={(e) => setRoomNumber(e.target.value)}
-              placeholder="Ex: 2201"
+              value={rollNumber}
+              onChange={(e) => setRollNumber(e.target.value)}
+              placeholder="21A51A1234"
             />
-          </>
-        )}
+          </div>
 
-        {/* Roll Number */}
-        <label>Roll Number</label>
-        <input
-          value={rollNumber}
-          onChange={(e) => setRollNumber(e.target.value)}
-          placeholder="21A51A1234"
-        />
+          <div className="field-group full-width">
+            <label>Complaint Description</label>
+            <textarea
+              rows={4}
+              value={complaint}
+              onChange={(e) => setComplaint(e.target.value)}
+              placeholder="Describe the issue clearly so the team can help quickly."
+            />
+          </div>
 
-        {/* Complaint */}
-        <label>Complaint Description</label>
-        <textarea
-          rows={3}
-          value={complaint}
-          onChange={(e) => setComplaint(e.target.value)}
-        />
+          <div className="field-group">
+            <label>Category</label>
+            <select value={category} onChange={(e) => setCategory(e.target.value)}>
+              <option>Electrical</option>
+              <option>Plumbing</option>
+              <option>Cleanliness</option>
+              <option>Infrastructure</option>
+              <option>Others</option>
+            </select>
+          </div>
 
-        {/* Category */}
-        <label>Category (AI Suggested)</label>
-        <select
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-        >
-          <option>Electrical</option>
-          <option>Plumbing</option>
-          <option>Cleanliness</option>
-          <option>Infrastructure</option>
-          <option>Others</option>
-        </select>
+          <div className="field-group">
+            <label>Priority</label>
+            <select value={priority} onChange={(e) => setPriority(e.target.value)}>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select>
+          </div>
+        </div>
 
-        {/* Priority */}
-        <label>Priority</label>
-        <select
-          value={priority}
-          onChange={(e) => setPriority(e.target.value)}
-        >
-          <option>Low</option>
-          <option>Medium</option>
-          <option>High</option>
-        </select>
-
-        <button onClick={handleSubmit}>Submit Complaint</button>
+        <button className="primary-btn form-submit" onClick={handleSubmit}>
+          Submit Complaint
+        </button>
       </div>
     </div>
   );
 }
 
 export default ComplaintForm;
-
-
 
